@@ -1,11 +1,13 @@
-Grove Multichannel Gas Sensor V2 - C# Driver
+# Grove Multichannel Gas Sensor V2 - C# Driver
 
 This project includes a C# driver for the Seeed Studio Grove Multichannel Gas Sensor V2.
 
 Files
+
 - `grove_gas_sensor_lib.cs` - The main driver class: `Robotnik.Sensors.GroveMultichannelGasSensor`.
 
 Dependencies
+
 - The driver uses `System.Device.I2c` for I2C communication. Add the NuGet package if your project does not already reference it:
 
 ```powershell
@@ -50,13 +52,16 @@ class Program
 ```
 
 Notes
+
 - The sensor returns qualitative ADC values. The conversion to real concentrations depends on the sensor type and requires calibration and/or lookup tables which are not provided here.
 - The original Arduino library issues a preheat command automatically before reads; on embedded projects you should ensure the sensor has been preheated for stable readings.
 - To change the sensor I2C address use `ChangeAddress(byte newAddr)`. After changing the address, recreate the `I2cDevice` using the new address.
 
 References
-- SeeedStudio wiki: https://wiki.seeedstudio.com/Grove-Multichannel-Gas-Sensor-V2/
-- Seeed Arduino library: https://github.com/Seeed-Studio/Seeed_Arduino_MultiGas
+
+- SeeedStudio wiki: <https://wiki.seeedstudio.com/Grove-Multichannel-Gas-Sensor-V2/>
+- Seeed Arduino library: <https://github.com/Seeed-Studio/Seeed_Arduino_MultiGas>
 
 License
+
 - The driver implemented here is based on the Seeed library protocol. The code in this repository is provided under your project's license.
